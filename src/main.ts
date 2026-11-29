@@ -4,10 +4,10 @@ import type { Filter, Status, Task } from "./types";
 // ---------- Environment variables (non-rahasia) ----------
 // Nilai dibaca dari .env / Environment Variables hosting.
 // Tanda ?? adalah nilai cadangan kalau variabelnya tidak ada.
-const APP_NAME: string = import.meta.env.VITE_APP_NAME ?? "Todo Kuliah";
-const APP_VERSION: string = import.meta.env.VITE_APP_VERSION ?? "1.0.0";
-const AUTHOR_NAME: string = import.meta.env.VITE_AUTHOR_NAME ?? "Tsulsi Khoirunisa";
-const AUTHOR_NIM: string = import.meta.env.VITE_AUTHOR_NIM ?? "1247050119";
+const APP_NAME: string = import.meta.env.VITE_APP_NAME || "Todo Kuliah";
+const APP_VERSION: string = import.meta.env.VITE_APP_VERSION || "1.0.0";
+const AUTHOR_NAME: string = import.meta.env.VITE_AUTHOR_NAME || "Tsulsi Khoirunisa";
+const AUTHOR_NIM: string = import.meta.env.VITE_AUTHOR_NIM || "1247050119";
 
 document.title = APP_NAME;
 document.getElementById("app-title")!.textContent = APP_NAME;
