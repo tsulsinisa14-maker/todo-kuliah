@@ -26,7 +26,8 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin: 0; letter-spac
 /* Formulir */
 form { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; background: var(--card); padding: 1.25rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(15, 40, 50, .14); }
 form input { width: 100%; min-width: 0; height: 3rem; padding: 0 .9rem; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); background: #f8fafc; }
-form input::placeholder { color: var(--muted); }
+form select { width: 100%; min-width: 0; height: 3rem; padding: 0 .9rem; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); background: #f8fafc; cursor: pointer; }
+form select:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px #99f6e4; }
 form input:first-child { grid-column: 1 / -1; }
 form input:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px #99f6e4; }
 form button { grid-column: 1 / -1; height: 3rem; }

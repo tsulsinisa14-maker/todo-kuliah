@@ -1,9 +1,10 @@
 import "./style.css";
-import type { Filter, Status, Task } from "./types";
+import { COURSES } from "./types";
+import type { Course, Filter, Status, Task } from "./types";
 
 // ---------- Environment variables (non-rahasia) ----------
-// Nilai dibaca dari .env / Environment Variables hosting.
-// Tanda ?? adalah nilai cadangan kalau variabelnya tidak ada.
+// Dibaca dari .env / Environment Variables hosting.
+// Tanda || adalah nilai cadangan kalau variabelnya tidak ada atau kosong.
 const APP_NAME: string = import.meta.env.VITE_APP_NAME || "Todo Kuliah";
 const APP_VERSION: string = import.meta.env.VITE_APP_VERSION || "1.0.0";
 const AUTHOR_NAME: string = import.meta.env.VITE_AUTHOR_NAME || "Tsulsi Khoirunisa";
@@ -39,12 +40,15 @@ const statusOf = (done: boolean): Status => (done ? "Selesai" : "Belum Selesai")
 // ---------- Elemen ----------
 const form = document.getElementById("task-form") as HTMLFormElement;
 const titleEl = document.getElementById("title") as HTMLInputElement;
-const courseEl = document.getElementById("course") as HTMLInputElement;
+const courseEl = document.getElementById("course") as HTMLSelectElement;
 const deadlineEl = document.getElementById("deadline") as HTMLInputElement;
 const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
 const cancelBtn = document.getElementById("cancel-btn") as HTMLButtonElement;
 const listEl = document.getElementById("task-list") as HTMLUListElement;
 const filtersEl = document.getElementById("filters") as HTMLElement;
+
+// Isi pilihan mata kuliah dari daftar COURSES
+COURSES.forEach((c) => courseEl.add(new Option(c, c)));
 
 function persist(): void {
   saveToStorage<Task[]>(STORAGE_KEY, tasks);
@@ -62,7 +66,7 @@ function resetForm(): void {
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const title = titleEl.value.trim();
-  const course = courseEl.value.trim();
+  const course = courseEl.value as Course;
   const deadline = deadlineEl.value;
   if (!title || !course || !deadline) return;
 

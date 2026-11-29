@@ -28,7 +28,9 @@
     <main class="app">
       <form id="task-form" autocomplete="off">
         <input id="title" placeholder="Nama tugas (mis. Laporan Basis Data)" required />
-        <input id="course" placeholder="Mata kuliah" required />
+        <select id="course" required>
+          <option value="" disabled selected>Pilih mata kuliah</option>
+        </select>
         <input id="deadline" type="date" required />
         <button type="submit" id="submit-btn">Tambah tugas</button>
         <button type="button" id="cancel-btn" hidden>Batal</button>
