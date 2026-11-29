@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Kuliah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-in">
+        <div>
+          <h1 id="app-title"></h1>
+          <p class="author"><strong id="author-name"></strong> · NIM <span id="author-nim"></span></p>
+          <p class="sub">Catat, pantau, dan selesaikan tugas kuliahmu sebelum tenggat.</p>
+          <span class="ver" id="app-version"></span>
+        </div>
+        <dl class="stats">
+          <div><dt>Total</dt><dd id="st-total">0</dd></div>
+          <div><dt>Belum selesai</dt><dd id="st-wait">0</dd></div>
+          <div><dt>Selesai</dt><dd id="st-done">0</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="app">
+      <form id="task-form" autocomplete="off">
+        <input id="title" placeholder="Nama tugas (mis. Laporan Basis Data)" required />
+        <input id="course" placeholder="Mata kuliah" required />
+        <input id="deadline" type="date" required />
+        <button type="submit" id="submit-btn">Tambah tugas</button>
+        <button type="button" id="cancel-btn" hidden>Batal</button>
+      </form>
+
+      <nav class="filters" id="filters" aria-label="Filter status"></nav>
+      <ul id="task-list"></ul>
+    </main>
+
+    <footer class="foot">
+      Tugas Pertemuan 6 · Pengembangan Aplikasi Web · <span id="foot-author"></span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
