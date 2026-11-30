@@ -20,3 +20,5 @@ Salin `.env.example` menjadi `.env`. File `.env` sudah ada di `.gitignore`.
 | VITE_APP_NAME | Nama aplikasi di judul halaman |
 | VITE_APP_VERSION | Versi aplikasi |
 | VITE_BASE | Subfolder deploy, mis. `/todo-kuliah/` |
+
+Tugas Pertemuan 6 - Pengembangan Aplikasi Web
